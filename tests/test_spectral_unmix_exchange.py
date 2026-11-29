@@ -32,3 +32,6 @@ class ExchangeTests(unittest.TestCase):
         self.assertEqual(bundle["derivative_requests"][0]["fit"], white["id"])
         self.assertEqual(bundle["derivative_requests"][1]["fit"], dim["id"])
         self.assertEqual(bundle["derivative_requests"][2]["fit"], dim["id"])
+        a, b = bundle["derivative_requests"][-2:]
+        self.assertEqual(a["predictions"], b["predictions"])
+        self.assertNotEqual(a["wrt"], b["wrt"])
